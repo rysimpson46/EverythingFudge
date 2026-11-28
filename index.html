@@ -361,6 +361,72 @@ footer{background:var(--espresso);padding:2.5rem 4.5rem;display:grid;grid-templa
 .chat-form input{flex:1;border:none;outline:none;padding:.85rem 1rem;font-family:var(--ui);font-size:.88rem;min-width:0;border-radius:0;-webkit-appearance:none}
 .chat-form button{background:var(--espresso);color:var(--white);border:none;padding:0 1.1rem;font-family:var(--ui);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 @media(max-width:480px){.chat-bubble{right:1rem;bottom:1rem}.chat-panel{right:1rem;bottom:5rem;height:70vh}}
+
+/* BUILD YOUR ORDER */
+.build{padding:4.5rem 4.5rem 3rem;scroll-margin-top:var(--nav-h)}
+.build.gt{padding-top:1rem;border-bottom:var(--rule)}
+.build-eye{font-family:var(--ui);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mocha);margin-bottom:.6rem}
+.build-h{font-family:var(--display);font-size:clamp(1.9rem,3vw,2.7rem);font-weight:300;color:var(--ink);line-height:1.1;margin-bottom:.7rem}
+.build-h em{font-style:italic;color:var(--mocha)}
+.build-note{font-size:.88rem;font-weight:300;color:var(--espresso);margin-bottom:2rem}
+.build-note strong{font-weight:500;color:var(--ink)}
+.fl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fl-card{border:var(--rule);background:var(--white);display:flex;flex-direction:column}
+.fl-img{aspect-ratio:1/1;background:#f2f1ef;overflow:hidden}
+.fl-img img{width:100%;height:100%;object-fit:cover;display:block}
+.fl-body{padding:1.2rem 1.2rem 1.1rem;display:flex;flex-direction:column;flex:1}
+.fl-name{font-family:var(--display);font-size:1.35rem;font-weight:400;color:var(--ink);line-height:1.15;margin-bottom:.5rem}
+.fl-name em{font-style:italic;color:var(--mocha)}
+.fl-desc{font-size:.8rem;font-weight:300;line-height:1.7;color:var(--espresso);opacity:.85;margin-bottom:1rem;flex:1}
+.pk-row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem 0;border-top:var(--rule)}
+.pk-name{font-family:var(--display);font-size:1rem;font-weight:500;color:var(--ink)}
+.pk-price{font-family:var(--ui);font-size:.8rem;font-weight:500;color:var(--mocha);margin-left:.25rem}
+.pk-sub{font-family:var(--ui);font-size:.68rem;font-weight:300;color:var(--mocha)}
+.stepper{display:flex;align-items:center;border:1px solid var(--stone);flex-shrink:0}
+.stepper button{width:34px;height:34px;background:var(--white);border:none;font-size:1.1rem;color:var(--espresso);cursor:pointer;line-height:1}
+.stepper button:hover{background:var(--ivory)}
+.stepper span{min-width:30px;text-align:center;font-family:var(--ui);font-size:.9rem;color:var(--ink)}
+.stepper.has span{font-weight:600}
+.stepper.has{border-color:var(--espresso)}
+.gt-card{display:grid;grid-template-columns:1fr 1fr;border:var(--rule);background:var(--white)}
+.gt-img{background:#f2f1ef;min-height:320px;overflow:hidden}
+.gt-img img{width:100%;height:100%;object-fit:cover;display:block}
+.gt-body{padding:2.2rem 2.4rem;display:flex;flex-direction:column;justify-content:center}
+.gt-sub{font-family:var(--ui);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mocha);margin-bottom:.8rem}
+.gt-body .fl-desc{flex:0;font-size:.86rem}
+.order-info{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;padding:3rem 4.5rem 7rem;background:var(--ivory)}
+/* TOTAL BAR */
+.total-bar{position:fixed;left:0;right:0;bottom:0;z-index:7000;background:var(--white);border-top:1px solid var(--stone);box-shadow:0 -6px 24px rgba(26,16,8,.08);padding:.85rem 6.5rem .85rem 4.5rem;display:none;align-items:center;justify-content:space-between;gap:1rem}
+body.on-order .total-bar{display:flex}
+body.on-order .chat-bubble{bottom:5.6rem}
+body.on-order .chat-panel{bottom:10rem}
+.total-amt{font-family:var(--display);font-size:1.6rem;font-weight:500;color:var(--ink);line-height:1}
+.total-msg{font-family:var(--ui);font-size:.78rem;color:var(--mocha);margin-top:.2rem}
+.total-msg.ok{color:#3c6e3a}
+.total-btn{background:var(--espresso);color:var(--white);border:none;font-family:var(--ui);font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:1rem 1.8rem;cursor:pointer;transition:background .2s;white-space:nowrap}
+.total-btn:hover:not(:disabled){background:var(--mocha)}
+.total-btn:disabled{background:var(--stone);color:var(--bark);cursor:not-allowed}
+/* CHECKOUT MODAL */
+.co-overlay{position:fixed;inset:0;z-index:8500;background:rgba(26,16,8,.55);display:none;align-items:center;justify-content:center;padding:1rem}
+.co-overlay.open{display:flex}
+.co-box{position:relative;background:var(--cream);width:100%;max-width:620px;max-height:calc(100vh - 2rem);overflow-y:auto;padding:2.4rem 2.4rem 2rem}
+.co-close{position:absolute;top:.8rem;right:1rem;background:none;border:none;font-size:1.8rem;line-height:1;color:var(--espresso);cursor:pointer}
+.co-h{font-family:var(--display);font-size:2rem;font-weight:300;color:var(--ink);margin-bottom:1rem}
+.co-h em{font-style:italic;color:var(--mocha)}
+.co-summary{background:var(--white);border:var(--rule);padding:1rem 1.1rem;margin-bottom:1.5rem;font-family:var(--ui);font-size:.84rem}
+.co-line{display:flex;justify-content:space-between;gap:1rem;padding:.3rem 0;color:var(--espresso)}
+.co-total{display:flex;justify-content:space-between;border-top:var(--rule);margin-top:.5rem;padding-top:.6rem;font-weight:600;color:var(--ink)}
+@media(max-width:1100px){.fl-grid{grid-template-columns:repeat(2,1fr)}.order-info{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){
+  .build{padding:3rem 1.25rem 2rem}.build.gt{padding-top:.5rem}
+  .gt-card{grid-template-columns:1fr}.gt-img{min-height:240px}.gt-body{padding:1.5rem 1.25rem}
+  .order-info{padding:2.5rem 1.25rem 7rem;gap:1.25rem}
+  .total-bar{padding:.75rem 5rem .75rem 1rem}
+  .total-amt{font-size:1.35rem}.total-msg{font-size:.7rem}
+  .total-btn{padding:.85rem 1rem;font-size:.64rem;letter-spacing:.06em}
+  .co-box{padding:2rem 1.25rem 1.5rem}
+}
+@media(max-width:560px){.fl-grid{grid-template-columns:1fr}.order-info{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -555,147 +621,96 @@ footer{background:var(--espresso);padding:2.5rem 4.5rem;display:grid;grid-templa
       <div class="order-hero-img"><img id="orderHeroImg" alt="Everything Fudge — handmade in Rigby, Idaho"/></div>
     </div>
 
-    <!-- Package reference -->
-    <div class="order-packages">
-      <p class="order-packages-eye">Our packages</p>
-      <div class="order-pkg-grid">
-        <div class="order-pkg-card">
-          <div class="order-pkg-name">The Soloist</div>
-          <div class="order-pkg-sub">Half-pound slab &middot; Single flavor</div>
-          <div class="order-pkg-desc">Wrapped in clear cellophane and tied with a gold satin ribbon. One flavor, beautifully presented. Perfect for individual gifting.</div>
-          <div class="order-pkg-price">$18 <span style="font-family:var(--ui);font-size:.65rem;opacity:.6">/ unit</span></div>
+    <!-- Build your order -->
+    <div class="build">
+      <p class="build-eye">Step 1</p>
+      <h2 class="build-h">Choose your <em>flavors.</em></h2>
+      <p class="build-note">Pick as many packages as you like. Orders have a <strong>$100 minimum</strong> in total.</p>
+      <div class="fl-grid">
+      <div class="fl-card">
+        <div class="fl-img"><img id="flImg-classic" alt="Heritage Classic fudge"/></div>
+        <div class="fl-body">
+          <h3 class="fl-name">The Heritage <em>Classic</em></h3>
+          <p class="fl-desc">Made with real butter, real cream, and premium dark cocoa. Cooked to temperature by hand and poured into slabs the same way since 2017. Pure and unfussy.</p>
+          <div class="pk-row">
+            <div class="pk-info"><div class="pk-name">The Soloist <span class="pk-price">$18</span></div><div class="pk-sub">Half pound slab</div></div>
+            <div class="stepper" data-id="classic-solo"><button type="button" onclick="step('classic-solo',-1)" aria-label="Remove one">&minus;</button><span id="q-classic-solo">0</span><button type="button" onclick="step('classic-solo',1)" aria-label="Add one">+</button></div>
+          </div>
+          <div class="pk-row">
+            <div class="pk-info"><div class="pk-name">The Rigby Duo <span class="pk-price">$28</span></div><div class="pk-sub">Two quarter pound slabs</div></div>
+            <div class="stepper" data-id="classic-duo"><button type="button" onclick="step('classic-duo',-1)" aria-label="Remove one">&minus;</button><span id="q-classic-duo">0</span><button type="button" onclick="step('classic-duo',1)" aria-label="Add one">+</button></div>
+          </div>
         </div>
-        <div class="order-pkg-card">
-          <div class="order-pkg-name">The Rigby Duo</div>
-          <div class="order-pkg-sub">Two quarter-pound slabs &middot; Your chosen flavor</div>
-          <div class="order-pkg-desc">Two slabs wrapped together in a clean white band with the gold EF monogram. Understated and elegant &mdash; ideal for pairs or partners.</div>
-          <div class="order-pkg-price">$28 <span style="font-family:var(--ui);font-size:.65rem;opacity:.6">/ unit</span></div>
+      </div>
+      <div class="fl-card">
+        <div class="fl-img"><img id="flImg-swirl" alt="Madison River Swirl fudge"/></div>
+        <div class="fl-body">
+          <h3 class="fl-name">Madison River <em>Swirl</em></h3>
+          <p class="fl-desc">Dark cocoa fudge swirled with ribbon caramel before it sets, so every piece looks and tastes a little different. A perennial favorite.</p>
+          <div class="pk-row">
+            <div class="pk-info"><div class="pk-name">The Soloist <span class="pk-price">$18</span></div><div class="pk-sub">Half pound slab</div></div>
+            <div class="stepper" data-id="swirl-solo"><button type="button" onclick="step('swirl-solo',-1)" aria-label="Remove one">&minus;</button><span id="q-swirl-solo">0</span><button type="button" onclick="step('swirl-solo',1)" aria-label="Add one">+</button></div>
+          </div>
+          <div class="pk-row">
+            <div class="pk-info"><div class="pk-name">The Rigby Duo <span class="pk-price">$28</span></div><div class="pk-sub">Two quarter pound slabs</div></div>
+            <div class="stepper" data-id="swirl-duo"><button type="button" onclick="step('swirl-duo',-1)" aria-label="Remove one">&minus;</button><span id="q-swirl-duo">0</span><button type="button" onclick="step('swirl-duo',1)" aria-label="Add one">+</button></div>
+          </div>
         </div>
-        <div class="order-pkg-card">
-          <div class="order-pkg-name">The Grand Terrace</div>
-          <div class="order-pkg-sub">Gift Set &middot; 1&frac12; lbs &middot; All four flavors</div>
-          <div class="order-pkg-desc">All four flavors. One beautiful box. Hand-sliced pieces in a white gift box with a clear lid and gold ribbon. Gift-ready from the moment it arrives.</div>
-          <div class="order-pkg-price">$55 <span style="font-family:var(--ui);font-size:.65rem;opacity:.6">/ unit</span></div>
+      </div>
+      <div class="fl-card">
+        <div class="fl-img"><img id="flImg-salt" alt="Alpine Sea Salt fudge"/></div>
+        <div class="fl-body">
+          <h3 class="fl-name">Alpine <em>Sea Salt</em></h3>
+          <p class="fl-desc">Creamy milk chocolate fudge, lighter and rounder than the Classic, finished with hand-scattered flaked sea salt. The contrast is the point.</p>
+          <div class="pk-row">
+            <div class="pk-info"><div class="pk-name">The Soloist <span class="pk-price">$18</span></div><div class="pk-sub">Half pound slab</div></div>
+            <div class="stepper" data-id="salt-solo"><button type="button" onclick="step('salt-solo',-1)" aria-label="Remove one">&minus;</button><span id="q-salt-solo">0</span><button type="button" onclick="step('salt-solo',1)" aria-label="Add one">+</button></div>
+          </div>
+          <div class="pk-row">
+            <div class="pk-info"><div class="pk-name">The Rigby Duo <span class="pk-price">$28</span></div><div class="pk-sub">Two quarter pound slabs</div></div>
+            <div class="stepper" data-id="salt-duo"><button type="button" onclick="step('salt-duo',-1)" aria-label="Remove one">&minus;</button><span id="q-salt-duo">0</span><button type="button" onclick="step('salt-duo',1)" aria-label="Add one">+</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="fl-card">
+        <div class="fl-img"><img id="flImg-peanut" alt="Piedmont Peanut fudge"/></div>
+        <div class="fl-body">
+          <h3 class="fl-name">Roasted <em>Piedmont Peanut</em></h3>
+          <p class="fl-desc">A rich fudge base loaded with whole roasted peanuts. Salty, nutty, deeply satisfying. The one people always ask us to make more of.</p>
+          <div class="pk-row">
+            <div class="pk-info"><div class="pk-name">The Soloist <span class="pk-price">$18</span></div><div class="pk-sub">Half pound slab</div></div>
+            <div class="stepper" data-id="peanut-solo"><button type="button" onclick="step('peanut-solo',-1)" aria-label="Remove one">&minus;</button><span id="q-peanut-solo">0</span><button type="button" onclick="step('peanut-solo',1)" aria-label="Add one">+</button></div>
+          </div>
+          <div class="pk-row">
+            <div class="pk-info"><div class="pk-name">The Rigby Duo <span class="pk-price">$28</span></div><div class="pk-sub">Two quarter pound slabs</div></div>
+            <div class="stepper" data-id="peanut-duo"><button type="button" onclick="step('peanut-duo',-1)" aria-label="Remove one">&minus;</button><span id="q-peanut-duo">0</span><button type="button" onclick="step('peanut-duo',1)" aria-label="Add one">+</button></div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="build gt">
+      <p class="build-eye">Or</p>
+      <h2 class="build-h">The Grand <em>Terrace.</em></h2>
+      <div class="gt-card">
+        <div class="gt-img"><img id="gtImg" alt="The Grand Terrace gift box"/></div>
+        <div class="gt-body">
+          <p class="gt-sub">Gift Set &middot; 1&frac12; lbs &middot; All four flavors</p>
+          <p class="fl-desc">All four flavors. One beautiful box. Hand-sliced pieces in a white gift box with a clear lid and gold ribbon, gift-ready from the moment it arrives. Perfect for employee appreciation, holiday gifting, and client thank yous.</p>
+          <div class="pk-row">
+            <div class="pk-info"><div class="pk-name">The Grand Terrace <span class="pk-price">$55</span></div><div class="pk-sub">White gift box &middot; gold ribbon</div></div>
+            <div class="stepper" data-id="terrace"><button type="button" onclick="step('terrace',-1)" aria-label="Remove one">&minus;</button><span id="q-terrace">0</span><button type="button" onclick="step('terrace',1)" aria-label="Add one">+</button></div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Inquiry form -->
-    <div class="order-form-wrap">
-      <div class="order-form-col">
-        <h2>Start your <em>order.</em></h2>
-        <p>Tell us about your order and we&rsquo;ll reach out within 24 hours to confirm details and arrange payment. No payment is taken here.</p>
-
-        <form id="orderForm" action="YOUR_FORMSPREE_ENDPOINT" method="POST" onsubmit="submitOrderForm(event)">
-          <div class="order-field-row">
-            <div class="order-field">
-              <label for="of-name">Your name</label>
-              <input type="text" id="of-name" name="name" placeholder="Jane Smith" required autocomplete="name"/>
-            </div>
-            <div class="order-field">
-              <label for="of-biz">Business name</label>
-              <input type="text" id="of-biz" name="business" placeholder="Acme Co." required/>
-            </div>
-          </div>
-          <div class="order-field-row">
-            <div class="order-field">
-              <label for="of-email">Email address</label>
-              <input type="email" id="of-email" name="email" placeholder="jane@acme.com" required autocomplete="email"/>
-            </div>
-            <div class="order-field">
-              <label for="of-phone">Phone number</label>
-              <input type="tel" id="of-phone" name="phone" placeholder="(208) 555-0100" required autocomplete="tel"/>
-            </div>
-          </div>
-          <div class="order-field">
-            <label for="of-contact">Best way to reach you</label>
-            <select id="of-contact" name="preferred_contact" required>
-              <option value="" disabled selected>Select one&hellip;</option>
-              <option>Email</option>
-              <option>Phone call</option>
-              <option>Text message</option>
-            </select>
-          </div>
-          <div class="order-field">
-            <label for="of-type">Type of buyer</label>
-            <select id="of-type" name="buyer_type" required>
-              <option value="" disabled selected>Select one&hellip;</option>
-              <option>Restaurant or café</option>
-              <option>Retail shop</option>
-              <option>Corporate gifting</option>
-              <option>Event planner</option>
-              <option>Hotel or hospitality</option>
-              <option>Other</option>
-            </select>
-          </div>
-          <div class="order-field-row">
-            <div class="order-field">
-              <label for="of-pkg">Package interest</label>
-              <select id="of-pkg" name="package">
-                <option value="" disabled selected>Select one&hellip;</option>
-                <option>The Soloist — $18/unit</option>
-                <option>The Rigby Duo — $28/unit</option>
-                <option>The Grand Terrace — $55/unit</option>
-                <option>Mix of packages</option>
-                <option>Not sure yet</option>
-              </select>
-            </div>
-            <div class="order-field">
-              <label for="of-qty">Estimated quantity</label>
-              <select id="of-qty" name="quantity">
-                <option value="" disabled selected>Select range&hellip;</option>
-                <option>6–12 units</option>
-                <option>13–25 units</option>
-                <option>26–50 units</option>
-                <option>51–100 units</option>
-                <option>100+ units</option>
-              </select>
-            </div>
-          </div>
-          <div class="order-field">
-            <label for="of-date">Needed by (approximate)</label>
-            <input type="text" id="of-date" name="needed_by" placeholder="e.g. December 15, holiday party"/>
-          </div>
-          <div class="order-field">
-            <label for="of-notes">Anything else we should know?</label>
-            <textarea id="of-notes" name="notes" placeholder="Custom packaging, flavor preferences, delivery location, recurring orders&hellip;"></textarea>
-          </div>
-          <button type="submit" class="order-submit">Send order request &rarr;</button>
-          <p class="order-fine">No payment is collected here. We&rsquo;ll reach out personally within 24 hours to confirm your order and arrange next steps.</p>
-        </form>
-
-        <div class="order-success" id="orderSuccess">
-          <p class="order-success-title">Thank you &mdash; <em>we&rsquo;ll be in touch.</em></p>
-          <p>We received your inquiry and will reach out within 24 hours to confirm details and walk you through next steps. We appreciate your interest in Everything Fudge.</p>
-        </div>
-      </div>
-
-      <div class="order-aside">
-        <div class="order-aside-item">
-          <div class="order-aside-label">Lead time</div>
-          <div class="order-aside-val">2 weeks minimum</div>
-          <div class="order-aside-note">For holiday or event orders, three to four weeks is ideal. Rush orders may be available — just ask.</div>
-        </div>
-        <div class="order-aside-item">
-          <div class="order-aside-label">Delivery</div>
-          <div class="order-aside-val">Local to Rigby &amp; Idaho Falls</div>
-          <div class="order-aside-note">We confirm all delivery details when we reach out to finalize your order.</div>
-        </div>
-        <div class="order-aside-item">
-          <div class="order-aside-label">Custom options</div>
-          <div class="order-aside-val">Branded packaging available</div>
-          <div class="order-aside-note">Custom packaging, branded ribbons, and large-quantity pricing are all on the table. Just mention it in your inquiry.</div>
-        </div>
-        <div class="order-aside-item">
-          <div class="order-aside-label">Allergens</div>
-          <div class="order-aside-val">Made with butter &amp; cream</div>
-          <div class="order-aside-note">All flavors contain butter, cream, and sugar. Piedmont Peanut contains peanuts. Made in a kitchen that also handles tree nuts.</div>
-        </div>
-        <div class="order-aside-item">
-          <div class="order-aside-label">Contact us directly</div>
-          <div class="order-aside-val" style="font-style:normal;font-size:.88rem"><a onclick="go('contact')" style="color:var(--mocha);cursor:pointer;text-decoration:underline;text-underline-offset:3px">Open the contact page &rarr;</a></div>
-        </div>
-      </div>
+    <div class="order-info">
+      <div><div class="order-aside-label">Lead time</div><div class="order-aside-note">At least 2 weeks. For holiday or event orders, 3 to 4 weeks is ideal.</div></div>
+      <div><div class="order-aside-label">Delivery</div><div class="order-aside-note">Local delivery in Rigby and Idaho Falls, Idaho.</div></div>
+      <div><div class="order-aside-label">Payment</div><div class="order-aside-note">Nothing is charged online. We reach out within 24 hours to confirm and arrange payment.</div></div>
+      <div><div class="order-aside-label">Allergens</div><div class="order-aside-note">All flavors contain butter, cream, and sugar. Piedmont Peanut contains peanuts. Our kitchen also handles tree nuts.</div></div>
     </div>
 
   </div>
@@ -789,6 +804,52 @@ footer{background:var(--espresso);padding:2.5rem 4.5rem;display:grid;grid-templa
 </div>
 
 
+<!-- ORDER TOTAL BAR -->
+<div class="total-bar" id="totalBar">
+  <div class="total-left">
+    <div class="total-amt" id="totalAmt">$0</div>
+    <div class="total-msg" id="totalMsg">Add items to start your order. $100 minimum.</div>
+  </div>
+  <button class="total-btn" id="totalBtn" onclick="openCheckout()" disabled>Complete my order &rarr;</button>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="co-overlay" id="coOverlay" onclick="if(event.target===this)closeCheckout()">
+  <div class="co-box" role="dialog" aria-label="Complete your order">
+    <button class="co-close" onclick="closeCheckout()" aria-label="Close">&times;</button>
+    <div id="coFormWrap">
+      <p class="build-eye">Almost done</p>
+      <h2 class="co-h">Your <em>order.</em></h2>
+      <div class="co-summary" id="coSummary"></div>
+      <form id="orderForm" onsubmit="submitOrderForm(event)">
+        <div class="order-field-row">
+          <div class="order-field"><label for="of-name">Your name</label><input type="text" id="of-name" name="name" required autocomplete="name"/></div>
+          <div class="order-field"><label for="of-biz">Business name (optional)</label><input type="text" id="of-biz" name="business" autocomplete="organization"/></div>
+        </div>
+        <div class="order-field-row">
+          <div class="order-field"><label for="of-email">Email</label><input type="email" id="of-email" name="email" required autocomplete="email"/></div>
+          <div class="order-field"><label for="of-phone">Phone</label><input type="tel" id="of-phone" name="phone" required autocomplete="tel"/></div>
+        </div>
+        <div class="order-field-row">
+          <div class="order-field"><label for="of-contact">Best way to reach you</label>
+            <select id="of-contact" name="preferred_contact" required><option value="" disabled selected>Select one&hellip;</option><option>Email</option><option>Phone call</option><option>Text message</option></select></div>
+          <div class="order-field"><label for="of-city">Delivery city</label>
+            <select id="of-city" name="delivery_city" required><option value="" disabled selected>Select one&hellip;</option><option>Rigby</option><option>Idaho Falls</option><option>Other (we'll discuss)</option></select></div>
+        </div>
+        <div class="order-field"><label for="of-date">Date needed</label><input type="date" id="of-date" name="needed_by" required/></div>
+        <div class="order-field"><label for="of-notes">Notes (optional)</label><textarea id="of-notes" name="notes" placeholder="Custom packaging, recurring orders, anything else&hellip;"></textarea></div>
+        <button type="submit" class="order-submit" id="orderSubmitBtn">Send my order &rarr;</button>
+        <p class="order-fine">No payment is taken here. We&rsquo;ll reach out within 24 hours to confirm your order and arrange payment.</p>
+      </form>
+    </div>
+    <div class="order-success" id="orderSuccess">
+      <p class="order-success-title">Thank you &mdash; <em>we&rsquo;ll be in touch.</em></p>
+      <p>We received your order and will reach out within 24 hours to confirm the details and arrange payment.</p>
+      <button class="btn-fill" style="margin-top:1.5rem" onclick="closeCheckout()">Done</button>
+    </div>
+  </div>
+</div>
+
 <!-- HELP CHAT -->
 <button class="chat-bubble" id="chatBubble" onclick="toggleChat()" aria-label="Chat with us">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5h16v11H9l-4 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5" stroke-linecap="round"/></svg>
@@ -866,6 +927,11 @@ function initImages() {
   document.getElementById('aboutImg').src = IMG.pot;
 
   // Wire order page hero image
+  ['classic','swirl','salt','peanut'].forEach(function(k){
+    var el = document.getElementById('flImg-' + k);
+    if (el) el.src = IMG[k + 'Slab'];
+  });
+  var gti = document.getElementById('gtImg'); if (gti) gti.src = IMG.box;
   var ohi = document.getElementById('orderHeroImg');
   if (ohi && IMG.box) ohi.src = IMG.box;
 }
@@ -887,6 +953,7 @@ function syncNavH() {
 }
 window.addEventListener('resize', syncNavH);
 window.addEventListener('load', syncNavH);
+window.addEventListener('load', function(){ var d = document.getElementById('of-date'); if (d) d.min = new Date().toISOString().slice(0,10); });
 window.addEventListener('scroll', syncNavH, {passive:true});
 document.addEventListener('transitionend', function(e){ if (e.target.classList && e.target.classList.contains('nav-logo')) syncNavH(); });
 function closeDrawer() {
@@ -898,17 +965,17 @@ function closeDrawer() {
 // ── Help chat ──
 var CHAT_EMAIL = 'everythingfudgy@gmail.com';
 var CHAT_KB = [
-  {k:['order','buy','purchase','how do i','place','get some','request'], a:"Ordering is easy. Head to the Order page and fill out the short order form with your business, package, quantity, and date. We reach out within 24 hours to confirm details and arrange payment. No payment is taken on the site.", go:'shop', link:'Go to the Order page'},
-  {k:['price','cost','how much','pricing','$','dollar','expensive','cheap'], a:"Our packages:\n• The Soloist, half pound slab, one flavor: $18\n• The Rigby Duo, two quarter pound slabs: $28\n• The Grand Terrace gift set, 1.5 lbs, all four flavors: $55\nLarge quantity pricing is available, just mention it in your order form."},
+  {k:['order','buy','purchase','how do i','place','get some','request'], a:"Ordering is easy. On the Order page, use the + buttons to pick your flavors and packages. Once your total reaches the $100 minimum, tap Complete my order and add your contact info. We reach out within 24 hours to confirm and arrange payment. No payment is taken on the site.", go:'shop', link:'Go to the Order page'},
+  {k:['price','cost','how much','pricing','$','dollar','expensive','cheap'], a:"Our packages:\n• The Soloist, half pound slab, one flavor: $18\n• The Rigby Duo, two quarter pound slabs: $28\n• The Grand Terrace gift set, 1.5 lbs, all four flavors: $55\nLarge quantity pricing is available, just mention it in the notes when you complete your order."},
   {k:['minimum','min ','at least','smallest'], a:"Our minimum order is $100."},
   {k:['flavor','flavour','kinds','types','what do you make','menu'], a:"We make four flavors:\n• Heritage Classic: velvet smooth dark cocoa\n• Madison River Swirl: dark chocolate with golden caramel ribbons\n• Alpine Sea Salt: milk chocolate with flaked sea salt\n• Roasted Piedmont Peanut: whole roasted peanuts in a rich fudge base"},
   {k:['package','gift','box','soloist','duo','terrace','wrap','corporate','office','employee','client'], a:"We have three packages: The Soloist ($18), The Rigby Duo ($28), and The Grand Terrace gift set ($55, all four flavors in a white gift box with a gold ribbon). They are great for corporate gifting, employee appreciation, and client thank yous."},
   {k:['deliver','delivery','ship','shipping','pickup','pick up','where','location','area','idaho falls','rigby'], a:"We are based in Rigby, Idaho. Local delivery is available in Rigby and Idaho Falls. We confirm all delivery details when we reach out about your order. We do not ship nationwide at this time."},
-  {k:['lead time','how long','notice','when','soon','rush','time','weeks','days','fast','deadline'], a:"We make everything to order, so please allow at least two weeks. For holiday or event orders, three to four weeks is ideal. Rush orders may be possible, just ask in your order form."},
+  {k:['lead time','how long','notice','when','soon','rush','time','weeks','days','fast','deadline'], a:"We make everything to order, so please allow at least two weeks. For holiday or event orders, three to four weeks is ideal. Rush orders may be possible, just ask in the notes when you complete your order."},
   {k:['allerg','nut','peanut','dairy','gluten','ingredient','vegan','butter','cream'], a:"All flavors contain butter, cream, and sugar. Piedmont Peanut contains peanuts. Heritage Classic and Madison River Swirl contain no nuts. Everything is made in a kitchen that also handles tree nuts."},
-  {k:['custom','brand','logo','ribbon','personal','wedding','event','party'], a:"Yes! Custom packaging, branded ribbons, and large quantity pricing are all available. Mention what you have in mind in the notes of your order form."},
+  {k:['custom','brand','logo','ribbon','personal','wedding','event','party'], a:"Yes! Custom packaging, branded ribbons, and large quantity pricing are all available. Mention what you have in mind in the notes when you complete your order."},
   {k:['pay','payment','card','venmo','cash','invoice'], a:"No payment is taken on the website. After you send your order request, we reach out personally to confirm your order and arrange payment."},
-  {k:['wholesale','retail','restaurant','cafe','hotel','resell','store','shop'], a:"We work with restaurants, retailers, hotels, event planners, and corporate gifting buyers. Send us your details on the Order page and we will follow up within 24 hours.", go:'shop', link:'Go to the Order page'},
+  {k:['wholesale','retail','restaurant','cafe','hotel','resell','store','shop'], a:"We work with restaurants, retailers, hotels, event planners, and corporate gifting buyers. Place your order on the Order page and we will follow up within 24 hours.", go:'shop', link:'Go to the Order page'},
   {k:['pantry','pantries','profit','donat','charity','give back','giving','mission','purpose'], a:"100% of our profits are donated directly to local food pantries. Every order helps feed a neighbor."},
   {k:['story','about','who','since','started','history'], a:"Everything Fudge is handmade in small batches in Rigby, Idaho, the same way since our first batch in 2017.", go:'about', link:'Read our story'},
   {k:['fresh','shelf','store it','last','expire','refrigerat','freeze'], a:null},
@@ -989,6 +1056,7 @@ function chatSubmit(e) {
 function go(name) {
   document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
   document.getElementById('page-' + name).classList.add('active');
+  document.body.classList.toggle('on-order', name === 'shop');
   window.scrollTo(0,0);
   closeDrawer();
 }
@@ -998,23 +1066,79 @@ function goShop(flavor) {
 }
 
 // ── Order inquiry form ──
+// ── Order builder ──
+// Paste the Google Apps Script web app URL here to receive orders by email + Google Sheet
+var ORDER_ENDPOINT = '';
+var ORDER_MIN = 100;
+var PRODUCTS = {
+  'classic-solo':{n:'Heritage Classic · The Soloist',p:18}, 'classic-duo':{n:'Heritage Classic · The Rigby Duo',p:28},
+  'swirl-solo':{n:'Madison River Swirl · The Soloist',p:18}, 'swirl-duo':{n:'Madison River Swirl · The Rigby Duo',p:28},
+  'salt-solo':{n:'Alpine Sea Salt · The Soloist',p:18},      'salt-duo':{n:'Alpine Sea Salt · The Rigby Duo',p:28},
+  'peanut-solo':{n:'Piedmont Peanut · The Soloist',p:18},    'peanut-duo':{n:'Piedmont Peanut · The Rigby Duo',p:28},
+  'terrace':{n:'The Grand Terrace (all four flavors)',p:55}
+};
+var cart = {};
+function step(id, d) {
+  cart[id] = Math.max(0, Math.min(999, (cart[id] || 0) + d));
+  document.getElementById('q-' + id).textContent = cart[id];
+  document.querySelector('.stepper[data-id="' + id + '"]').classList.toggle('has', cart[id] > 0);
+  updateTotal();
+}
+function cartTotals() {
+  var total = 0, items = 0, lines = [];
+  Object.keys(PRODUCTS).forEach(function(id){
+    var q = cart[id] || 0;
+    if (q > 0) { total += q * PRODUCTS[id].p; items += q; lines.push({name:PRODUCTS[id].n, qty:q, price:PRODUCTS[id].p, sub:q*PRODUCTS[id].p}); }
+  });
+  return {total:total, items:items, lines:lines};
+}
+function updateTotal() {
+  var t = cartTotals();
+  document.getElementById('totalAmt').textContent = '$' + t.total;
+  var msg = document.getElementById('totalMsg'), btn = document.getElementById('totalBtn');
+  if (t.total === 0) { msg.textContent = 'Add items to start your order. $100 minimum.'; msg.classList.remove('ok'); }
+  else if (t.total < ORDER_MIN) { msg.textContent = 'Add $' + (ORDER_MIN - t.total) + ' more to reach the $100 minimum.'; msg.classList.remove('ok'); }
+  else { msg.textContent = t.items + (t.items === 1 ? ' item' : ' items') + ' · Minimum met'; msg.classList.add('ok'); }
+  btn.disabled = t.total < ORDER_MIN;
+}
+function openCheckout() {
+  var t = cartTotals();
+  if (t.total < ORDER_MIN) return;
+  var box = document.getElementById('coSummary'); box.innerHTML = '';
+  t.lines.forEach(function(l){
+    var row = document.createElement('div'); row.className = 'co-line';
+    var a = document.createElement('span'); a.textContent = l.qty + ' × ' + l.name;
+    var b = document.createElement('span'); b.textContent = '$' + l.sub;
+    row.appendChild(a); row.appendChild(b); box.appendChild(row);
+  });
+  var tot = document.createElement('div'); tot.className = 'co-total';
+  tot.innerHTML = '<span>Estimated total</span><span>$' + t.total + '</span>';
+  box.appendChild(tot);
+  document.getElementById('coFormWrap').style.display = '';
+  document.getElementById('orderSuccess').style.display = 'none';
+  document.getElementById('coOverlay').classList.add('open');
+}
+function closeCheckout() { document.getElementById('coOverlay').classList.remove('open'); }
 function submitOrderForm(e) {
   e.preventDefault();
   var form = document.getElementById('orderForm');
-  var endpoint = form.getAttribute('action');
-  if (!endpoint || endpoint === 'YOUR_FORMSPREE_ENDPOINT') {
-    // No endpoint yet — show success state anyway
-    showOrderSuccess();
-    return;
-  }
-  var data = new FormData(form);
-  fetch(endpoint, {method:'POST', body:data, headers:{'Accept':'application/json'}})
-    .then(function(r){ showOrderSuccess(); })
-    .catch(function(){ showOrderSuccess(); });
-}
-function showOrderSuccess() {
-  document.getElementById('orderForm').style.display = 'none';
-  document.getElementById('orderSuccess').style.display = 'block';
+  var t = cartTotals();
+  var payload = {};
+  new FormData(form).forEach(function(v, k){ payload[k] = v; });
+  payload.items = t.lines.map(function(l){ return l.qty + ' x ' + l.name + ' ($' + l.sub + ')'; }).join('\n');
+  payload.total = t.total;
+  var btn = document.getElementById('orderSubmitBtn'); btn.disabled = true; btn.textContent = 'Sending…';
+  var done = function(){
+    btn.disabled = false; btn.innerHTML = 'Send my order &rarr;';
+    document.getElementById('coFormWrap').style.display = 'none';
+    document.getElementById('orderSuccess').style.display = 'block';
+    form.reset();
+    Object.keys(cart).forEach(function(id){ cart[id] = 0; var q = document.getElementById('q-' + id); if (q) q.textContent = '0'; var s = document.querySelector('.stepper[data-id="' + id + '"]'); if (s) s.classList.remove('has'); });
+    updateTotal();
+  };
+  if (!ORDER_ENDPOINT) { done(); return; }
+  fetch(ORDER_ENDPOINT, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload)})
+    .then(done).catch(done);
 }
 
 function toggleDetail(btn) {
