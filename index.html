@@ -29,13 +29,8 @@ nav.solid{background:rgba(250,247,242,0.97);border-bottom:var(--rule)}
 .nav-side.right{right:2.5rem}
 .nav-icon-btn{background:none;border:none;cursor:pointer;padding:.3rem;color:var(--espresso);display:flex;align-items:center;justify-content:center}
 .nav-icon-btn svg{width:24px;height:24px}
-.nav-search{display:flex;align-items:center;gap:.5rem;border:1px solid var(--stone);background:rgba(255,255,255,.85);padding:.4rem .7rem;width:190px}
-.nav-search svg{width:16px;height:16px;color:var(--mocha);flex-shrink:0}
-.nav-search input{border:none;outline:none;background:transparent;font-family:var(--ui);font-size:.78rem;color:var(--ink);width:100%;min-width:0}
-.nav-search-toggle{display:none}
 .nav-logo-link{display:flex;flex-direction:column;align-items:center;cursor:pointer;text-decoration:none;gap:.25rem}
-.nav-logo{height:66px;width:auto;transition:height .25s}
-nav.solid .nav-logo{height:46px}
+.nav-logo{height:108px;width:auto}
 .nav-wordmark{font-family:var(--display);font-size:clamp(1.05rem,2.6vw,2.4rem);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--espresso);line-height:1;white-space:nowrap}
 .nav-tagline{font-family:var(--ui);font-size:clamp(.52rem,.9vw,.7rem);font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--mocha);line-height:1}
 .nav-hamburger{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:.3rem}
@@ -47,9 +42,7 @@ nav.solid .nav-logo{height:46px}
 .mobile-search.open{display:block}
 .mobile-search input{width:100%;border:var(--rule);background:var(--white);padding:.7rem .9rem;font-family:var(--ui);font-size:.9rem;outline:none;border-radius:0;-webkit-appearance:none}
 @media(max-width:900px){
-  .nav-search{display:none}
-  .nav-search-toggle{display:flex}
-}
+    }
 .nav-drawer{display:none;position:fixed;top:var(--nav-h);left:0;right:0;z-index:299;background:rgba(250,247,242,0.99);border-bottom:var(--rule);padding:1.5rem 2rem 2rem;flex-direction:column;gap:0}
 .nav-drawer.open{display:flex}
 .nav-drawer a,.nav-drawer-cta{font-family:var(--ui);font-size:.85rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--espresso);text-decoration:none;cursor:pointer;background:none;border:none;padding:.9rem 0;border-bottom:var(--rule);text-align:left;width:100%;opacity:.75}
@@ -59,9 +52,10 @@ nav.solid .nav-logo{height:46px}
 .page{display:none}.page.active{display:block}
 
 /* HERO */
-.hero{position:relative;height:100vh;min-height:600px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.hero{position:relative;margin-top:var(--nav-h);height:calc(100vh - var(--nav-h));min-height:520px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
 .hero-photo{overflow:hidden;position:relative}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.hero-photo{background:#f2f1ef}
+.hero-photo img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
 .hero-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:10;pointer-events:none}
 .hero-card{position:relative;background:rgba(250,247,242,0.93);padding:2.8rem 3rem 3rem;text-align:center;max-width:520px;width:90%;pointer-events:all;display:flex;flex-direction:column;align-items:center;gap:.9rem}
 .hero-card-logo{height:52px;width:auto;margin-bottom:.2rem}
@@ -125,16 +119,17 @@ nav.solid .nav-logo{height:46px}
 .btn-light:hover{background:var(--stone)}
 
 /* FOOTER */
-footer{background:var(--espresso);padding:2.5rem 4.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer{background:var(--espresso);padding:2.5rem 4.5rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2rem}
+.ft-brand{display:flex;align-items:center;gap:1.2rem;justify-self:start}
 .ft-logo{height:72px;width:auto;opacity:.75}
-.ft-social{display:flex;gap:1rem;align-items:center}
+.ft-social{display:flex;flex-direction:column;gap:.8rem;align-items:center}
 .ft-social a{color:var(--stone);opacity:.7;transition:opacity .2s;display:flex}
 .ft-social a:hover{opacity:1}
 .ft-social svg{width:22px;height:22px}
-.ft-nav{list-style:none;display:flex;gap:2rem;flex-wrap:wrap}
+.ft-nav{list-style:none;display:flex;gap:2rem;flex-wrap:wrap;justify-content:center}
 .ft-nav a{font-family:var(--ui);font-size:.65rem;font-weight:300;letter-spacing:.08em;text-transform:uppercase;color:var(--stone);opacity:.5;text-decoration:none;cursor:pointer;transition:opacity .2s}
 .ft-nav a:hover{opacity:1}
-.ft-copy{font-family:var(--ui);font-size:.62rem;font-weight:300;color:var(--stone);opacity:.3}
+.ft-copy{font-family:var(--ui);font-size:1.085rem;font-weight:300;color:var(--stone);opacity:.45;justify-self:end;text-align:right}
 
 /* ═══ SHOP ═══ */
 /* ── WHOLESALE ORDER PAGE ── */
@@ -253,8 +248,7 @@ footer{background:var(--espresso);padding:2.5rem 4.5rem;display:flex;align-items
   .nav-side.left{left:1rem}
   .nav-side.right{right:1rem}
   .nav-side{gap:.6rem}
-  .nav-logo{height:50px}
-  nav.solid .nav-logo{height:40px}
+  .nav-logo{height:72px}
   .nav-wordmark{letter-spacing:.06em}
   nav{background:rgba(250,247,242,0.97);border-bottom:var(--rule)}
   .hero{grid-template-columns:1fr 1fr;height:115vw;min-height:420px;max-height:640px;margin-top:var(--nav-h);padding-top:0}
@@ -275,7 +269,10 @@ footer{background:var(--espresso);padding:2.5rem 4.5rem;display:flex;align-items
   .craft{grid-template-columns:1fr}
   .craft-img{min-height:260px}
   .craft-txt{padding:3.5rem 1.5rem}
-  footer{padding:2rem 1.5rem;flex-direction:column;gap:1.25rem;text-align:center}
+  footer{padding:2rem 1.5rem;grid-template-columns:1fr;justify-items:center;gap:1.25rem;text-align:center}
+  .ft-brand{justify-self:center}
+  .ft-logo{height:48px}
+  .ft-copy{justify-self:center;text-align:center}
   .ft-nav{justify-content:center}
   /* Order */
   .order-hero{grid-template-columns:1fr}
@@ -341,6 +338,29 @@ footer{background:var(--espresso);padding:2.5rem 4.5rem;display:flex;align-items
   .nav-wordmark{font-size:.8rem;letter-spacing:.02em}
   .hero-card-title{font-size:.72rem;letter-spacing:.03em}
 }
+
+/* HELP CHAT */
+.chat-bubble{position:fixed;right:1.4rem;bottom:1.4rem;z-index:8000;width:58px;height:58px;border-radius:50%;background:var(--espresso);color:var(--white);border:none;cursor:pointer;box-shadow:0 6px 20px rgba(26,16,8,.28);display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s}
+.chat-bubble:hover{background:var(--mocha);transform:translateY(-2px)}
+.chat-bubble svg{width:26px;height:26px}
+.chat-panel{position:fixed;right:1.4rem;bottom:5.6rem;z-index:8000;width:350px;max-width:calc(100vw - 2rem);height:480px;max-height:calc(100vh - 7.5rem);background:var(--white);border:var(--rule);box-shadow:0 12px 40px rgba(26,16,8,.22);display:none;flex-direction:column}
+.chat-panel.open{display:flex}
+.chat-head{background:var(--espresso);color:var(--white);padding:.9rem 1.1rem;display:flex;align-items:center;justify-content:space-between}
+.chat-head-title{font-family:var(--display);font-size:1.1rem;font-weight:500}
+.chat-head-sub{font-family:var(--ui);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.chat-close{background:none;border:none;color:var(--white);font-size:1.5rem;line-height:1;cursor:pointer;opacity:.8}
+.chat-log{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem;background:var(--cream)}
+.chat-msg{max-width:85%;padding:.65rem .85rem;font-family:var(--ui);font-size:.84rem;line-height:1.55;white-space:pre-line}
+.chat-msg.bot{background:var(--white);color:var(--ink);border:var(--rule);align-self:flex-start}
+.chat-msg.user{background:var(--espresso);color:var(--white);align-self:flex-end}
+.chat-msg a{color:var(--mocha);text-decoration:underline}
+.chat-quick{display:flex;flex-wrap:wrap;gap:.4rem;padding:.6rem 1rem 0;background:var(--cream)}
+.chat-quick button{font-family:var(--ui);font-size:.72rem;background:var(--white);border:1px solid var(--stone);color:var(--espresso);padding:.35rem .7rem;cursor:pointer}
+.chat-quick button:hover{border-color:var(--mocha)}
+.chat-form{display:flex;border-top:var(--rule)}
+.chat-form input{flex:1;border:none;outline:none;padding:.85rem 1rem;font-family:var(--ui);font-size:.88rem;min-width:0;border-radius:0;-webkit-appearance:none}
+.chat-form button{background:var(--espresso);color:var(--white);border:none;padding:0 1.1rem;font-family:var(--ui);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+@media(max-width:480px){.chat-bubble{right:1rem;bottom:1rem}.chat-panel{right:1rem;bottom:5rem;height:70vh}}
 </style>
 </head>
 <body>
@@ -376,11 +396,6 @@ footer{background:var(--espresso);padding:2.5rem 4.5rem;display:flex;align-items
     <button class="nav-hamburger" id="hamburger" onclick="toggleDrawer()" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
-    <form class="nav-search" onsubmit="siteSearch(event,'navSearchInput')" role="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-      <input type="search" id="navSearchInput" placeholder="Search" aria-label="Search"/>
-    </form>
-    <button class="nav-icon-btn nav-search-toggle" onclick="toggleMobileSearch()" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
   </div>
   <a class="nav-logo-link" onclick="go('home')">
     <img class="nav-logo" id="navLogo" alt="Everything Fudge"/>
@@ -392,9 +407,6 @@ footer{background:var(--espresso);padding:2.5rem 4.5rem;display:flex;align-items
   </div>
 </nav>
 
-<form class="mobile-search" id="mobileSearch" onsubmit="siteSearch(event,'mobileSearchInput')" role="search">
-  <input type="search" id="mobileSearchInput" placeholder="Search flavors, packages, our story..." aria-label="Search"/>
-</form>
 
 <!-- MOBILE DRAWER -->
 <div class="nav-drawer" id="navDrawer">
@@ -441,17 +453,6 @@ footer{background:var(--espresso);padding:2.5rem 4.5rem;display:flex;align-items
     <span>The Heritage Classic</span><span>Madison River Swirl</span><span>Alpine Sea Salt</span><span>Roasted Piedmont Peanut</span>
     <span>The Soloist</span><span>The Rigby Duo</span><span>The Grand Terrace</span>
   </div></div>
-
-  <div class="intro">
-    <div>
-      <p class="intro-eyebrow">Craft &amp; Purpose</p>
-      <h2 class="intro-h2">Four flavors.<br><em>All of them deliberate.</em></h2>
-    </div>
-    <div class="intro-body">
-      <p>We do not make a new flavor for the sake of it. Each one has been made, tasted, argued over, and made again until it is exactly right.</p>
-      <p>Real butter. Real cream. Cooked to temperature by hand. Fudge that does not need a story on the label because you already know when you taste it.</p>
-    </div>
-  </div>
 
   <div class="products">
     <div class="sec-hdr">
@@ -509,18 +510,20 @@ footer{background:var(--espresso);padding:2.5rem 4.5rem;display:flex;align-items
   </div>
 
   <footer>
-    <img class="ft-logo" id="ftLogo" alt="Everything Fudge"/>
+    <div class="ft-brand">
+      <img class="ft-logo" id="ftLogo" alt="Everything Fudge"/>
+      <div class="ft-social">
+        <a href="https://www.facebook.com/share/1CAuxCayMq/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.1L14.1 2C10.9 2 10.2 4.4 10.2 5.9v2.6H8v3.8h2.2V22H14v-9.7h2.9l.4-3.8z"/></svg></a>
+        <a href="https://www.instagram.com/everythingfudge422?jplx=ZnplNmdha3FsYWd0&utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+    </div>
     <ul class="ft-nav">
       <li><a onclick="go('shop')">Order</a></li>
       <li><a onclick="go('gallery')">Gallery</a></li>
       <li><a onclick="go('about')">About</a></li>
       <li><a onclick="go('contact')">Contact</a></li>
     </ul>
-    <div class="ft-social">
-      <a href="https://www.facebook.com/share/1CAuxCayMq/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.1L14.1 2C10.9 2 10.2 4.4 10.2 5.9v2.6H8v3.8h2.2V22H14v-9.7h2.9l.4-3.8z"/></svg></a>
-      <a href="https://www.instagram.com/everythingfudge422?jplx=ZnplNmdha3FsYWd0&utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
-    </div>
-    <span class="ft-copy">&copy; 2027 Everything Fudge. Handmade in the USA.</span>
+    <span class="ft-copy">&copy; 2027 Everything Fudge. Handmade in Rigby, Idaho.</span>
   </footer>
 </div>
 
@@ -785,6 +788,29 @@ footer{background:var(--espresso);padding:2.5rem 4.5rem;display:flex;align-items
   </div>
 </div>
 
+
+<!-- HELP CHAT -->
+<button class="chat-bubble" id="chatBubble" onclick="toggleChat()" aria-label="Chat with us">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5h16v11H9l-4 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5" stroke-linecap="round"/></svg>
+</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Everything Fudge help">
+  <div class="chat-head">
+    <div><div class="chat-head-title">Everything Fudge</div><div class="chat-head-sub">Ask us anything</div></div>
+    <button class="chat-close" onclick="toggleChat()" aria-label="Close chat">&times;</button>
+  </div>
+  <div class="chat-log" id="chatLog"></div>
+  <div class="chat-quick" id="chatQuick">
+    <button onclick="chatAsk('How do I order?')">How do I order?</button>
+    <button onclick="chatAsk('What are your prices?')">Prices</button>
+    <button onclick="chatAsk('Do you deliver?')">Delivery</button>
+    <button onclick="chatAsk('What flavors do you have?')">Flavors</button>
+  </div>
+  <form class="chat-form" onsubmit="chatSubmit(event)">
+    <input type="text" id="chatInput" placeholder="Type your question..." autocomplete="off" aria-label="Your question"/>
+    <button type="submit">Send</button>
+  </form>
+</div>
+
 <script>
 // ── Image registry ──
 var IMG = {};
@@ -854,21 +880,6 @@ function toggleDrawer() {
   document.getElementById('hamburger').classList.toggle('open');
   document.getElementById('navDrawer').classList.toggle('open');
 }
-function toggleMobileSearch() {
-  var m = document.getElementById('mobileSearch');
-  m.classList.toggle('open');
-  if (m.classList.contains('open')) document.getElementById('mobileSearchInput').focus();
-}
-function siteSearch(e, inputId) {
-  e.preventDefault();
-  var q = (document.getElementById(inputId).value || '').toLowerCase();
-  var page = 'shop';
-  if (/story|about|mission|pantr|give|giving|history|believe/.test(q)) page = 'about';
-  else if (/gallery|photo|picture|image/.test(q)) page = 'gallery';
-  else if (/contact|email|phone|call|reach|address/.test(q)) page = 'contact';
-  document.getElementById('mobileSearch').classList.remove('open');
-  go(page);
-}
 // Keep page offset in sync with the real nav height
 function syncNavH() {
   var n = document.getElementById('nav');
@@ -881,6 +892,97 @@ document.addEventListener('transitionend', function(e){ if (e.target.classList &
 function closeDrawer() {
   document.getElementById('hamburger').classList.remove('open');
   document.getElementById('navDrawer').classList.remove('open');
+}
+
+
+// ── Help chat ──
+var CHAT_EMAIL = 'everythingfudgy@gmail.com';
+var CHAT_KB = [
+  {k:['order','buy','purchase','how do i','place','get some','request'], a:"Ordering is easy. Head to the Order page and fill out the short order form with your business, package, quantity, and date. We reach out within 24 hours to confirm details and arrange payment. No payment is taken on the site.", go:'shop', link:'Go to the Order page'},
+  {k:['price','cost','how much','pricing','$','dollar','expensive','cheap'], a:"Our packages:\n• The Soloist, half pound slab, one flavor: $18\n• The Rigby Duo, two quarter pound slabs: $28\n• The Grand Terrace gift set, 1.5 lbs, all four flavors: $55\nLarge quantity pricing is available, just mention it in your order form."},
+  {k:['minimum','min ','at least','smallest'], a:"Our minimum order is $100."},
+  {k:['flavor','flavour','kinds','types','what do you make','menu'], a:"We make four flavors:\n• Heritage Classic: velvet smooth dark cocoa\n• Madison River Swirl: dark chocolate with golden caramel ribbons\n• Alpine Sea Salt: milk chocolate with flaked sea salt\n• Roasted Piedmont Peanut: whole roasted peanuts in a rich fudge base"},
+  {k:['package','gift','box','soloist','duo','terrace','wrap','corporate','office','employee','client'], a:"We have three packages: The Soloist ($18), The Rigby Duo ($28), and The Grand Terrace gift set ($55, all four flavors in a white gift box with a gold ribbon). They are great for corporate gifting, employee appreciation, and client thank yous."},
+  {k:['deliver','delivery','ship','shipping','pickup','pick up','where','location','area','idaho falls','rigby'], a:"We are based in Rigby, Idaho. Local delivery is available in Rigby and Idaho Falls. We confirm all delivery details when we reach out about your order. We do not ship nationwide at this time."},
+  {k:['lead time','how long','notice','when','soon','rush','time','weeks','days','fast','deadline'], a:"We make everything to order, so please allow at least two weeks. For holiday or event orders, three to four weeks is ideal. Rush orders may be possible, just ask in your order form."},
+  {k:['allerg','nut','peanut','dairy','gluten','ingredient','vegan','butter','cream'], a:"All flavors contain butter, cream, and sugar. Piedmont Peanut contains peanuts. Heritage Classic and Madison River Swirl contain no nuts. Everything is made in a kitchen that also handles tree nuts."},
+  {k:['custom','brand','logo','ribbon','personal','wedding','event','party'], a:"Yes! Custom packaging, branded ribbons, and large quantity pricing are all available. Mention what you have in mind in the notes of your order form."},
+  {k:['pay','payment','card','venmo','cash','invoice'], a:"No payment is taken on the website. After you send your order request, we reach out personally to confirm your order and arrange payment."},
+  {k:['wholesale','retail','restaurant','cafe','hotel','resell','store','shop'], a:"We work with restaurants, retailers, hotels, event planners, and corporate gifting buyers. Send us your details on the Order page and we will follow up within 24 hours.", go:'shop', link:'Go to the Order page'},
+  {k:['pantry','pantries','profit','donat','charity','give back','giving','mission','purpose'], a:"100% of our profits are donated directly to local food pantries. Every order helps feed a neighbor."},
+  {k:['story','about','who','since','started','history'], a:"Everything Fudge is handmade in small batches in Rigby, Idaho, the same way since our first batch in 2017.", go:'about', link:'Read our story'},
+  {k:['fresh','shelf','store it','last','expire','refrigerat','freeze'], a:null},
+  {k:['hi','hello','hey','howdy'], exact:true, a:"Hi there! How can we help? You can ask about flavors, prices, ordering, or delivery."},
+  {k:['thank','thanks','thx'], a:"You're welcome! Anything else we can help with?"}
+];
+var chatStarted = false;
+function toggleChat() {
+  var p = document.getElementById('chatPanel');
+  p.classList.toggle('open');
+  if (p.classList.contains('open')) {
+    if (!chatStarted) { chatStarted = true; chatBot("Hi! Welcome to Everything Fudge. Ask us anything about our fudge, prices, ordering, or delivery."); }
+    setTimeout(function(){ document.getElementById('chatInput').focus(); }, 50);
+  }
+}
+function chatAdd(text, who) {
+  var m = document.createElement('div');
+  m.className = 'chat-msg ' + who;
+  m.textContent = text;
+  var log = document.getElementById('chatLog');
+  log.appendChild(m); log.scrollTop = log.scrollHeight;
+  return m;
+}
+function chatBot(text, extra) {
+  var m = chatAdd(text, 'bot');
+  if (extra) { m.appendChild(document.createElement('br')); m.appendChild(extra); }
+  var log = document.getElementById('chatLog'); log.scrollTop = log.scrollHeight;
+}
+function chatEmailLink() {
+  var a = document.createElement('a');
+  a.href = 'mailto:' + CHAT_EMAIL + '?subject=' + encodeURIComponent('Question from the website');
+  a.textContent = CHAT_EMAIL;
+  return a;
+}
+function chatAnswer(q) {
+  var t = ' ' + q.toLowerCase().replace(/[^a-z0-9$ ]/g,' ').replace(/\s+/g,' ') + ' ';
+  var best = null, bestScore = 0;
+  CHAT_KB.forEach(function(item){
+    var score = 0;
+    item.k.forEach(function(k){
+      if (item.exact) { if (t.trim() === k || t.indexOf(' '+k+' ') === 0) score += 1; }
+      else if (t.indexOf(k) !== -1) score += k.length > 4 ? 2 : 1;
+    });
+    if (score > bestScore) { bestScore = score; best = item; }
+  });
+  return best;
+}
+function chatAsk(q) {
+  if (!q) return;
+  chatAdd(q, 'user');
+  document.getElementById('chatQuick').style.display = 'none';
+  setTimeout(function(){
+    var item = chatAnswer(q);
+    if (item && item.a) {
+      var extra = null;
+      if (item.go) {
+        extra = document.createElement('a'); extra.href = '#'; extra.textContent = item.link + ' →';
+        extra.onclick = function(e){ e.preventDefault(); go(item.go); toggleChat(); };
+      }
+      chatBot(item.a, extra);
+    } else {
+      var wrap = document.createElement('span');
+      wrap.appendChild(document.createTextNode('Please email us at '));
+      wrap.appendChild(chatEmailLink());
+      wrap.appendChild(document.createTextNode(' and we will get back to you soon.'));
+      chatBot("Good question! I don't have the answer to that one.", wrap);
+    }
+  }, 450);
+}
+function chatSubmit(e) {
+  e.preventDefault();
+  var inp = document.getElementById('chatInput');
+  var q = inp.value.trim(); inp.value = '';
+  chatAsk(q);
 }
 
 // ── Routing ──
