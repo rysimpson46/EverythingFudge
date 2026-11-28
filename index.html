@@ -22,23 +22,34 @@ html{scroll-behavior:smooth}
 body{font-family:var(--ui);background:var(--white);color:var(--ink);font-size:15px;line-height:1.65;overflow-x:hidden}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.6rem 2.5rem .5rem;height:auto;background:rgba(250,247,242,0);transition:background .35s,border-color .35s,padding .25s;border-bottom:1px solid transparent}
+nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:.7rem 2.5rem;min-height:64px;background:rgba(250,247,242,0);transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
 nav.solid{background:rgba(250,247,242,0.97);border-bottom:var(--rule)}
-.nav-logo-link{display:flex;flex-direction:column;align-items:center;cursor:pointer;text-decoration:none;gap:.2rem}
+.nav-side{position:absolute;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:1rem}
+.nav-side.left{left:2.5rem}
+.nav-side.right{right:2.5rem}
+.nav-icon-btn{background:none;border:none;cursor:pointer;padding:.3rem;color:var(--espresso);display:flex;align-items:center;justify-content:center}
+.nav-icon-btn svg{width:24px;height:24px}
+.nav-search{display:flex;align-items:center;gap:.5rem;border:1px solid var(--stone);background:rgba(255,255,255,.85);padding:.4rem .7rem;width:190px}
+.nav-search svg{width:16px;height:16px;color:var(--mocha);flex-shrink:0}
+.nav-search input{border:none;outline:none;background:transparent;font-family:var(--ui);font-size:.78rem;color:var(--ink);width:100%;min-width:0}
+.nav-search-toggle{display:none}
+.nav-logo-link{display:flex;flex-direction:column;align-items:center;cursor:pointer;text-decoration:none;gap:.25rem}
 .nav-logo{height:66px;width:auto;transition:height .25s}
 nav.solid .nav-logo{height:46px}
-.nav-wordmark{font-family:var(--display);font-size:1.05rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--espresso);line-height:1;transition:font-size .25s}
-nav.solid .nav-wordmark{font-size:.88rem}
-.nav-links{list-style:none;display:flex;gap:2rem;margin-top:.35rem}
-.nav-links a{font-family:var(--ui);font-size:.68rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--espresso);text-decoration:none;opacity:.7;transition:opacity .2s;cursor:pointer}
-.nav-links a:hover{opacity:1}
-.nav-cta{display:none}
-.nav-cta:hover{background:var(--mocha)}
-.nav-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:.3rem}
-.nav-hamburger span{display:block;width:22px;height:1.5px;background:var(--espresso);transition:transform .25s,opacity .25s}
+.nav-wordmark{font-family:var(--display);font-size:clamp(1.05rem,2.6vw,2.4rem);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--espresso);line-height:1;white-space:nowrap}
+.nav-tagline{font-family:var(--ui);font-size:clamp(.52rem,.9vw,.7rem);font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--mocha);line-height:1}
+.nav-hamburger{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:.3rem}
+.nav-hamburger span{display:block;width:24px;height:1.5px;background:var(--espresso);transition:transform .25s,opacity .25s}
 .nav-hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
 .nav-hamburger.open span:nth-child(2){opacity:0}
 .nav-hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mobile-search{display:none;position:fixed;top:var(--nav-h);left:0;right:0;z-index:298;background:rgba(250,247,242,0.99);border-bottom:var(--rule);padding:.8rem 1.25rem}
+.mobile-search.open{display:block}
+.mobile-search input{width:100%;border:var(--rule);background:var(--white);padding:.7rem .9rem;font-family:var(--ui);font-size:.9rem;outline:none;border-radius:0;-webkit-appearance:none}
+@media(max-width:900px){
+  .nav-search{display:none}
+  .nav-search-toggle{display:flex}
+}
 .nav-drawer{display:none;position:fixed;top:var(--nav-h);left:0;right:0;z-index:299;background:rgba(250,247,242,0.99);border-bottom:var(--rule);padding:1.5rem 2rem 2rem;flex-direction:column;gap:0}
 .nav-drawer.open{display:flex}
 .nav-drawer a,.nav-drawer-cta{font-family:var(--ui);font-size:.85rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--espresso);text-decoration:none;cursor:pointer;background:none;border:none;padding:.9rem 0;border-bottom:var(--rule);text-align:left;width:100%;opacity:.75}
@@ -52,11 +63,14 @@ nav.solid .nav-wordmark{font-size:.88rem}
 .hero-photo{overflow:hidden;position:relative}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .hero-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:10;pointer-events:none}
-.hero-card{background:rgba(250,247,242,0.93);padding:2.8rem 3rem 3rem;text-align:center;max-width:420px;width:90%;pointer-events:all;display:flex;flex-direction:column;align-items:center;gap:.9rem}
+.hero-card{position:relative;background:rgba(250,247,242,0.93);padding:2.8rem 3rem 3rem;text-align:center;max-width:520px;width:90%;pointer-events:all;display:flex;flex-direction:column;align-items:center;gap:.9rem}
 .hero-card-logo{height:52px;width:auto;margin-bottom:.2rem}
-.hero-card-title{font-family:var(--display);font-size:clamp(1.6rem,3.5vw,2.6rem);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);line-height:1.1}
-.hero-card-sub{font-family:var(--display);font-size:clamp(.82rem,1.4vw,1rem);font-weight:400;color:var(--espresso);line-height:1.6;max-width:300px}
-.hero-card-sub strong{font-weight:600;color:var(--mocha)}
+.hero-card-title{white-space:nowrap;font-family:var(--display);font-size:clamp(.92rem,2.1vw,1.95rem);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);line-height:1.1}
+.hero-card-sub{font-family:var(--display);font-size:clamp(.82rem,1.4vw,1.05rem);font-weight:600;color:#000;line-height:1.6;max-width:340px}
+.hero-card-sub strong{font-weight:600;color:#000}
+.hero-card-row{position:relative;width:100%;display:flex;justify-content:center;align-items:center}
+.give-back{position:absolute;right:-1.6rem;top:50%;transform:translateY(-50%);width:64px;height:64px;color:var(--mocha)}
+.story-cta{display:flex;justify-content:center;padding:2.2rem 1.5rem;background:var(--cream)}
 .hero-btns{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;justify-content:center}
 .btn-fill{font-family:var(--ui);font-size:.68rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--white);background:var(--espresso);padding:.85rem 2.2rem;cursor:pointer;border:none;transition:background .2s}
 .btn-fill:hover{background:var(--mocha)}
@@ -112,7 +126,11 @@ nav.solid .nav-wordmark{font-size:.88rem}
 
 /* FOOTER */
 footer{background:var(--espresso);padding:2.5rem 4.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
-.ft-logo{height:34px;width:auto;opacity:.55}
+.ft-logo{height:72px;width:auto;opacity:.75}
+.ft-social{display:flex;gap:1rem;align-items:center}
+.ft-social a{color:var(--stone);opacity:.7;transition:opacity .2s;display:flex}
+.ft-social a:hover{opacity:1}
+.ft-social svg{width:22px;height:22px}
 .ft-nav{list-style:none;display:flex;gap:2rem;flex-wrap:wrap}
 .ft-nav a{font-family:var(--ui);font-size:.65rem;font-weight:300;letter-spacing:.08em;text-transform:uppercase;color:var(--stone);opacity:.5;text-decoration:none;cursor:pointer;transition:opacity .2s}
 .ft-nav a:hover{opacity:1}
@@ -231,18 +249,22 @@ footer{background:var(--espresso);padding:2.5rem 4.5rem;display:flex;align-items
 /* ═══ MOBILE ≤768px ═══ */
 @media(max-width:768px){
   :root{--nav-h:56px}
-  .nav-links{display:none}
-  .nav-hamburger{display:flex;position:absolute;right:1.5rem;top:50%}
-  nav{padding:.5rem 1rem .4rem;align-items:center}
+  nav{padding:.5rem 1rem}
+  .nav-side.left{left:1rem}
+  .nav-side.right{right:1rem}
+  .nav-side{gap:.6rem}
   .nav-logo{height:50px}
   nav.solid .nav-logo{height:40px}
-  nav{padding:0 1.25rem}
-  .hero{grid-template-columns:1fr 1fr;height:60vw;min-height:320px;padding-top:0}
+  .nav-wordmark{letter-spacing:.06em}
+  nav{background:rgba(250,247,242,0.97);border-bottom:var(--rule)}
+  .hero{grid-template-columns:1fr 1fr;height:115vw;min-height:420px;max-height:640px;margin-top:var(--nav-h);padding-top:0}
   .hero-card{padding:1.6rem 1.4rem 1.8rem;gap:.6rem}
   .hero-card-logo{height:36px}
-  .hero-card-title{font-size:1.1rem}
   .hero-card-sub{font-size:.72rem}
   .hero-btns{flex-direction:column;align-items:center}
+  .hero-card{padding:1.4rem 1rem 1.6rem}
+  .hero-card-title{letter-spacing:.05em}
+  .give-back{width:44px;height:44px;right:-.6rem}
 
   .btn-fill{text-align:center}
   .intro{grid-template-columns:1fr;gap:2rem;padding:4rem 1.5rem}
@@ -313,6 +335,12 @@ footer{background:var(--espresso);padding:2.5rem 4.5rem;display:flex;align-items
 .popup-skip{font-family:var(--ui);font-size:.68rem;color:var(--mocha);opacity:.7;cursor:pointer;margin-top:.5rem;background:none;border:none;text-decoration:underline}
 .popup-skip:hover{opacity:1}
 .popup-success{font-family:var(--display);font-size:1.3rem;font-weight:300;color:var(--espresso);padding:1rem 0;display:none}
+@media(max-width:360px){
+  .nav-side.left{left:.5rem}.nav-side.right{right:.5rem}
+  .nav-side{gap:.2rem}
+  .nav-wordmark{font-size:.8rem;letter-spacing:.02em}
+  .hero-card-title{font-size:.72rem;letter-spacing:.03em}
+}
 </style>
 </head>
 <body>
@@ -344,20 +372,29 @@ footer{background:var(--espresso);padding:2.5rem 4.5rem;display:flex;align-items
 
 <!-- NAV -->
 <nav id="nav">
+  <div class="nav-side left">
+    <button class="nav-hamburger" id="hamburger" onclick="toggleDrawer()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <form class="nav-search" onsubmit="siteSearch(event,'navSearchInput')" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input type="search" id="navSearchInput" placeholder="Search" aria-label="Search"/>
+    </form>
+    <button class="nav-icon-btn nav-search-toggle" onclick="toggleMobileSearch()" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+  </div>
   <a class="nav-logo-link" onclick="go('home')">
     <img class="nav-logo" id="navLogo" alt="Everything Fudge"/>
     <span class="nav-wordmark">Everything Fudge</span>
+    <span class="nav-tagline">Artisanal Fudge</span>
   </a>
-  <ul class="nav-links">
-    <li><a onclick="go('shop')">Order</a></li>
-    <li><a onclick="go('gallery')">Gallery</a></li>
-    <li><a onclick="go('about')">About</a></li>
-    <li><a onclick="go('contact')">Contact</a></li>
-  </ul>
-  <button class="nav-hamburger" id="hamburger" onclick="toggleDrawer()" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="nav-side right">
+    <button class="nav-icon-btn" onclick="go('shop')" aria-label="Order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></button>
+  </div>
 </nav>
+
+<form class="mobile-search" id="mobileSearch" onsubmit="siteSearch(event,'mobileSearchInput')" role="search">
+  <input type="search" id="mobileSearchInput" placeholder="Search flavors, packages, our story..." aria-label="Search"/>
+</form>
 
 <!-- MOBILE DRAWER -->
 <div class="nav-drawer" id="navDrawer">
@@ -374,18 +411,27 @@ footer{background:var(--espresso);padding:2.5rem 4.5rem;display:flex;align-items
     <div class="hero-photo"><img id="heroClassic" alt="Heritage Classic fudge"/></div>
     <div class="hero-photo"><img id="heroSwirl" alt="Madison River Swirl fudge"/></div>
     <div class="hero-photo"><img id="heroSalt" alt="Alpine Sea Salt fudge"/></div>
-    <div class="hero-photo"><img id="heroPeanut" alt="Piedmont Peanut fudge"/></div>
+    <div class="hero-photo"><img id="heroBox" alt="Assorted fudge gift box"/></div>
     <div class="hero-overlay">
       <div class="hero-card">
         <img class="hero-card-logo" id="heroLogo" alt="Everything Fudge"/>
         <div class="hero-card-title">Everything Fudge.</div>
-        <p class="hero-card-sub"><strong>Small-Batch Perfection with Purpose.</strong><br>100% of our profits are donated directly to local food pantries.</p>
-        <div class="hero-btns">
+        <p class="hero-card-sub">Small-Batch Perfection with Purpose.<br>100% of our profits are donated directly to local food pantries.</p>
+        <div class="hero-card-row">
           <button class="btn-fill" onclick="go('shop')">Explore Our Collections</button>
+          <svg class="give-back" viewBox="0 0 100 100" aria-label="Giving Back" role="img">
+            <defs><path id="gbTop" d="M18,50 a32,32 0 0,1 64,0"/><path id="gbBot" d="M14,50 a36,36 0 0,0 72,0"/></defs>
+            <text font-family="Georgia,serif" font-style="italic" font-size="13" fill="currentColor"><textPath href="#gbTop" startOffset="50%" text-anchor="middle">Giving Back</textPath></text>
+            <text font-family="Georgia,serif" font-style="italic" font-size="13" fill="currentColor"><textPath href="#gbBot" startOffset="50%" text-anchor="middle">Giving Back</textPath></text>
+            <path d="M50 64 C36 54 31 47 31 41 a9 9 0 0 1 19 -3 a9 9 0 0 1 19 3 C69 47 64 54 50 64z" fill="none" stroke="currentColor" stroke-width="2"/>
+            <text x="50" y="52" font-family="Georgia,serif" font-size="13" fill="currentColor" text-anchor="middle">$</text>
+          </svg>
         </div>
       </div>
     </div>
   </div>
+
+  <div class="story-cta"><button class="btn-fill" onclick="go('about')">Our Story</button></div>
 
   <div class="marquee-wrap"><div class="marquee-track">
     <span>The Heritage Classic</span><span>Madison River Swirl</span><span>Alpine Sea Salt</span><span>Roasted Piedmont Peanut</span>
@@ -470,7 +516,11 @@ footer{background:var(--espresso);padding:2.5rem 4.5rem;display:flex;align-items
       <li><a onclick="go('about')">About</a></li>
       <li><a onclick="go('contact')">Contact</a></li>
     </ul>
-    <span class="ft-copy">&copy; 2025 Everything Fudge. Handmade in the USA.</span>
+    <div class="ft-social">
+      <a href="https://www.facebook.com/share/1CAuxCayMq/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.1L14.1 2C10.9 2 10.2 4.4 10.2 5.9v2.6H8v3.8h2.2V22H14v-9.7h2.9l.4-3.8z"/></svg></a>
+      <a href="https://www.instagram.com/everythingfudge422?jplx=ZnplNmdha3FsYWd0&utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+    </div>
+    <span class="ft-copy">&copy; 2027 Everything Fudge. Handmade in the USA.</span>
   </footer>
 </div>
 
@@ -743,7 +793,7 @@ function initImages() {
   document.getElementById('heroClassic').src = document.getElementById('_imgClassicSlab').src;
   document.getElementById('heroSwirl').src   = document.getElementById('_imgSwirlSlab').src;
   document.getElementById('heroSalt').src    = document.getElementById('_imgSaltSlab').src;
-  document.getElementById('heroPeanut').src  = document.getElementById('_imgPeanutSlab').src;
+  document.getElementById('heroBox').src     = document.getElementById('_imgBox').src;
   IMG.logo           = document.getElementById('_imgLogo').src;
   IMG.box            = document.getElementById('_imgBox').src;
   IMG.pot            = document.getElementById('_imgPot').src;
@@ -804,6 +854,30 @@ function toggleDrawer() {
   document.getElementById('hamburger').classList.toggle('open');
   document.getElementById('navDrawer').classList.toggle('open');
 }
+function toggleMobileSearch() {
+  var m = document.getElementById('mobileSearch');
+  m.classList.toggle('open');
+  if (m.classList.contains('open')) document.getElementById('mobileSearchInput').focus();
+}
+function siteSearch(e, inputId) {
+  e.preventDefault();
+  var q = (document.getElementById(inputId).value || '').toLowerCase();
+  var page = 'shop';
+  if (/story|about|mission|pantr|give|giving|history|believe/.test(q)) page = 'about';
+  else if (/gallery|photo|picture|image/.test(q)) page = 'gallery';
+  else if (/contact|email|phone|call|reach|address/.test(q)) page = 'contact';
+  document.getElementById('mobileSearch').classList.remove('open');
+  go(page);
+}
+// Keep page offset in sync with the real nav height
+function syncNavH() {
+  var n = document.getElementById('nav');
+  if (n) document.documentElement.style.setProperty('--nav-h', n.offsetHeight + 'px');
+}
+window.addEventListener('resize', syncNavH);
+window.addEventListener('load', syncNavH);
+window.addEventListener('scroll', syncNavH, {passive:true});
+document.addEventListener('transitionend', function(e){ if (e.target.classList && e.target.classList.contains('nav-logo')) syncNavH(); });
 function closeDrawer() {
   document.getElementById('hamburger').classList.remove('open');
   document.getElementById('navDrawer').classList.remove('open');
