@@ -184,9 +184,9 @@ footer{background:var(--espresso);padding:2.5rem 4.5rem;display:grid;grid-templa
 .order-submit:hover{background:var(--mocha)}
 .order-fine{font-family:var(--ui);font-size:.68rem;font-weight:300;color:var(--bark);line-height:1.6;margin-top:.8rem;opacity:.8}
 .order-success{display:none;text-align:center;padding:3rem 1rem}
-.order-success-title{font-family:var(--display);font-size:2rem;font-weight:300;color:var(--ink);margin-bottom:.75rem}
+.order-success .order-success-title{max-width:none;font-family:var(--display);font-size:clamp(2.2rem,6vw,3rem);line-height:1.15;font-weight:300;color:var(--ink);margin-bottom:.75rem}
 .order-success-title em{font-style:italic;color:var(--mocha)}
-.order-success p{font-size:.85rem;font-weight:300;line-height:1.8;color:var(--espresso);opacity:.8}
+.order-success p{font-size:1.1rem;max-width:460px;margin:0 auto;font-weight:300;line-height:1.8;color:var(--espresso);opacity:.8}
 
 /* Accordion */
 .detail-item{border-top:var(--rule)}
@@ -429,8 +429,9 @@ body.on-order .chat-panel{bottom:10rem}
 }
 @media(max-width:560px){.fl-grid{grid-template-columns:1fr}.order-info{grid-template-columns:1fr}}
 
-.order-intro{text-align:center;padding:4rem 1.5rem 1rem;max-width:760px;margin:0 auto}
-.order-intro-h{font-family:var(--display);font-size:clamp(2rem,4vw,3.2rem);font-weight:300;line-height:1.1;color:var(--ink);margin-bottom:1rem}
+.order-intro{text-align:center;padding:4rem 1rem 1rem;max-width:900px;margin:0 auto}
+.order-intro-p{max-width:720px;margin:0 auto}
+.order-intro-h{white-space:nowrap;font-family:var(--display);font-size:clamp(1rem,5.6vw,3.2rem);font-weight:300;line-height:1.1;color:var(--ink);margin-bottom:1rem}
 .order-intro-h em{font-style:italic;color:var(--mocha)}
 .order-intro-p{font-size:.92rem;font-weight:300;line-height:1.85;color:var(--espresso);opacity:.85}
 .gt-prompt{display:block;margin:2.2rem auto 0;background:var(--ivory);border:1px solid var(--stone);font-family:var(--display);font-style:italic;font-size:1.15rem;color:var(--espresso);padding:.9rem 1.6rem;cursor:pointer;transition:border-color .2s}
@@ -833,7 +834,7 @@ body.on-order .chat-panel{bottom:10rem}
           <div class="order-field"><label for="of-city">Delivery city</label>
             <select id="of-city" name="delivery_city" required><option value="" disabled selected>Select one&hellip;</option><option>Rigby</option><option>Idaho Falls</option><option>Other (we'll discuss)</option></select></div>
         </div>
-        <div class="order-field"><label for="of-date">Date needed</label><input type="date" id="of-date" name="needed_by" required/></div>
+        <div class="order-field"><label for="of-date">Date needed (at least 2 weeks out)</label><input type="date" id="of-date" name="needed_by" required/></div>
         <div class="order-field"><label for="of-notes">Notes (optional)</label><textarea id="of-notes" name="notes" placeholder="Custom packaging, recurring orders, anything else&hellip;"></textarea></div>
         <button type="submit" class="order-submit" id="orderSubmitBtn">Send my order &rarr;</button>
         <p class="order-fine">No payment is taken here. We&rsquo;ll reach out within 24 hours to confirm your order and arrange payment.</p>
@@ -950,7 +951,17 @@ function syncNavH() {
 }
 window.addEventListener('resize', syncNavH);
 window.addEventListener('load', syncNavH);
-window.addEventListener('load', function(){ var d = document.getElementById('of-date'); if (d) d.min = new Date().toISOString().slice(0,10); });
+function earliestDate() {
+  var d = new Date(); d.setDate(d.getDate() + 14);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+window.addEventListener('load', function(){
+  var d = document.getElementById('of-date'); if (!d) return;
+  d.min = earliestDate();
+  d.addEventListener('input', function(){
+    d.setCustomValidity(d.value && d.value < earliestDate() ? 'We need at least 2 weeks notice. Please choose ' + earliestDate().split('-').slice(1).concat(earliestDate().split('-')[0]).join('/') + ' or later.' : '');
+  });
+});
 window.addEventListener('scroll', syncNavH, {passive:true});
 document.addEventListener('transitionend', function(e){ if (e.target.classList && e.target.classList.contains('nav-logo')) syncNavH(); });
 function closeDrawer() {
