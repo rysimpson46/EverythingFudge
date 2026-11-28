@@ -52,10 +52,10 @@ nav.solid{background:rgba(250,247,242,0.97);border-bottom:var(--rule)}
 .page{display:none}.page.active{display:block}
 
 /* HERO */
-.hero{position:relative;margin-top:var(--nav-h);height:calc(100vh - var(--nav-h));min-height:520px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.hero{position:relative;margin-top:var(--nav-h);height:max(calc(100vh - var(--nav-h)),min(56vw,1000px));min-height:520px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
 .hero-photo{overflow:hidden;position:relative}
-.hero-photo{background:#f2f1ef}
 .hero-photo img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+.hero-photo img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 6%,#000 94%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 6%,#000 94%,transparent 100%);mask-composite:intersect}
 .hero-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:10;pointer-events:none}
 .hero-card{position:relative;background:rgba(250,247,242,0.93);padding:2.8rem 3rem 3rem;text-align:center;max-width:520px;width:90%;pointer-events:all;display:flex;flex-direction:column;align-items:center;gap:.9rem}
 .hero-card-logo{height:52px;width:auto;margin-bottom:.2rem}
@@ -251,7 +251,7 @@ footer{background:var(--espresso);padding:2.5rem 4.5rem;display:grid;grid-templa
   .nav-logo{height:72px}
   .nav-wordmark{letter-spacing:.06em}
   nav{background:rgba(250,247,242,0.97);border-bottom:var(--rule)}
-  .hero{grid-template-columns:1fr 1fr;height:115vw;min-height:420px;max-height:640px;margin-top:var(--nav-h);padding-top:0}
+  .hero{grid-template-columns:1fr 1fr;height:124vw;min-height:420px;max-height:720px;margin-top:var(--nav-h);padding-top:0}
   .hero-card{padding:1.6rem 1.4rem 1.8rem;gap:.6rem}
   .hero-card-logo{height:36px}
   .hero-card-sub{font-size:.72rem}
@@ -363,7 +363,7 @@ footer{background:var(--espresso);padding:2.5rem 4.5rem;display:grid;grid-templa
 @media(max-width:480px){.chat-bubble{right:1rem;bottom:1rem}.chat-panel{right:1rem;bottom:5rem;height:70vh}}
 
 /* BUILD YOUR ORDER */
-.build{padding:4.5rem 4.5rem 3rem;scroll-margin-top:var(--nav-h)}
+.build{padding:2.5rem 4.5rem 3rem;scroll-margin-top:var(--nav-h)}
 .build.gt{padding-top:1rem;border-bottom:var(--rule)}
 .build-eye{font-family:var(--ui);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mocha);margin-bottom:.6rem}
 .build-h{font-family:var(--display);font-size:clamp(1.9rem,3vw,2.7rem);font-weight:300;color:var(--ink);line-height:1.1;margin-bottom:.7rem}
@@ -374,6 +374,7 @@ footer{background:var(--espresso);padding:2.5rem 4.5rem;display:grid;grid-templa
 .fl-card{border:var(--rule);background:var(--white);display:flex;flex-direction:column}
 .fl-img{aspect-ratio:1/1;background:#f2f1ef;overflow:hidden}
 .fl-img img{width:100%;height:100%;object-fit:cover;display:block}
+.fl-img.fit img{object-fit:contain;padding:6% 4%}
 .fl-body{padding:1.2rem 1.2rem 1.1rem;display:flex;flex-direction:column;flex:1}
 .fl-name{font-family:var(--display);font-size:1.35rem;font-weight:400;color:var(--ink);line-height:1.15;margin-bottom:.5rem}
 .fl-name em{font-style:italic;color:var(--mocha)}
@@ -427,6 +428,16 @@ body.on-order .chat-panel{bottom:10rem}
   .co-box{padding:2rem 1.25rem 1.5rem}
 }
 @media(max-width:560px){.fl-grid{grid-template-columns:1fr}.order-info{grid-template-columns:1fr}}
+
+.order-intro{text-align:center;padding:4rem 1.5rem 1rem;max-width:760px;margin:0 auto}
+.order-intro-h{font-family:var(--display);font-size:clamp(2rem,4vw,3.2rem);font-weight:300;line-height:1.1;color:var(--ink);margin-bottom:1rem}
+.order-intro-h em{font-style:italic;color:var(--mocha)}
+.order-intro-p{font-size:.92rem;font-weight:300;line-height:1.85;color:var(--espresso);opacity:.85}
+.gt-prompt{display:block;margin:2.2rem auto 0;background:var(--ivory);border:1px solid var(--stone);font-family:var(--display);font-style:italic;font-size:1.15rem;color:var(--espresso);padding:.9rem 1.6rem;cursor:pointer;transition:border-color .2s}
+.gt-prompt:hover{border-color:var(--mocha)}
+.gt-prompt span{font-style:normal;display:inline-block;margin-left:.3rem;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.gt .gt-sub{margin-bottom:.6rem}
 </style>
 </head>
 <body>
@@ -486,10 +497,10 @@ body.on-order .chat-panel{bottom:10rem}
 <!-- HOME -->
 <div id="page-home" class="page active">
   <div class="hero">
-    <div class="hero-photo"><img id="heroClassic" alt="Heritage Classic fudge"/></div>
-    <div class="hero-photo"><img id="heroSwirl" alt="Madison River Swirl fudge"/></div>
-    <div class="hero-photo"><img id="heroSalt" alt="Alpine Sea Salt fudge"/></div>
-    <div class="hero-photo"><img id="heroBox" alt="Assorted fudge gift box"/></div>
+    <div class="hero-photo" style="background:#f5f5f5"><img id="heroClassic" alt="Heritage Classic fudge"/></div>
+    <div class="hero-photo" style="background:#fcfcfc"><img id="heroSwirl" alt="Madison River Swirl fudge"/></div>
+    <div class="hero-photo" style="background:#edeeee"><img id="heroSalt" alt="Alpine Sea Salt fudge"/></div>
+    <div class="hero-photo" style="background:#ebebeb"><img id="heroBox" alt="Assorted fudge gift box"/></div>
     <div class="hero-overlay">
       <div class="hero-card">
         <img class="hero-card-logo" id="heroLogo" alt="Everything Fudge"/>
@@ -597,28 +608,10 @@ body.on-order .chat-panel{bottom:10rem}
 <div id="page-shop" class="page">
   <div class="order-page">
 
-    <!-- Hero: intro + stats -->
-    <div class="order-hero">
-      <div class="order-hero-txt">
-        <p class="order-hero-eye">Everything Fudge &middot; Wholesale</p>
-        <h1>Handmade fudge,<br><em>made for your people.</em></h1>
-        <p>We work directly with businesses, event planners, and corporate gifting buyers. Every order is made fresh to your timeline. No middlemen, no minimums you can&rsquo;t meet &mdash; just real fudge, beautifully packaged.</p>
-        <div class="order-minimums">
-          <div class="order-min-item">
-            <div class="order-min-num">$100</div>
-            <div class="order-min-label">Minimum order</div>
-          </div>
-          <div class="order-min-item" style="padding-left:2rem">
-            <div class="order-min-num">2 wks</div>
-            <div class="order-min-label">Lead time</div>
-          </div>
-          <div class="order-min-item" style="padding-left:2rem">
-            <div class="order-min-num">4</div>
-            <div class="order-min-label">Flavors available</div>
-          </div>
-        </div>
-      </div>
-      <div class="order-hero-img"><img id="orderHeroImg" alt="Everything Fudge — handmade in Rigby, Idaho"/></div>
+    <div class="order-intro">
+      <p class="build-eye">Wholesale</p>
+      <h1 class="order-intro-h">Handmade fudge, <em>made for your people.</em></h1>
+      <p class="order-intro-p">We work directly with businesses, event planners, and corporate gifting buyers. Every order is made fresh to your timeline. No middlemen, no minimums you can&rsquo;t meet &mdash; just real fudge, beautifully packaged.</p>
     </div>
 
     <!-- Build your order -->
@@ -643,7 +636,7 @@ body.on-order .chat-panel{bottom:10rem}
         </div>
       </div>
       <div class="fl-card">
-        <div class="fl-img"><img id="flImg-swirl" alt="Madison River Swirl fudge"/></div>
+        <div class="fl-img fit" style="background:#fcfcfc"><img id="flImg-swirl" alt="Madison River Swirl fudge"/></div>
         <div class="fl-body">
           <h3 class="fl-name">Madison River <em>Swirl</em></h3>
           <p class="fl-desc">Dark cocoa fudge swirled with ribbon caramel before it sets, so every piece looks and tastes a little different. A perennial favorite.</p>
@@ -688,21 +681,25 @@ body.on-order .chat-panel{bottom:10rem}
         </div>
       </div>
       </div>
+      <button type="button" class="gt-prompt" onclick="document.getElementById('gtSection').scrollIntoView({behavior:'smooth'})">Want all four flavors in one box? See The Grand Terrace <span>&darr;</span></button>
     </div>
 
-    <div class="build gt">
+    <div class="build gt" id="gtSection">
       <p class="build-eye">Or</p>
       <h2 class="build-h">The Grand <em>Terrace.</em></h2>
-      <div class="gt-card">
-        <div class="gt-img"><img id="gtImg" alt="The Grand Terrace gift box"/></div>
-        <div class="gt-body">
+      <div class="fl-grid">
+      <div class="fl-card">
+        <div class="fl-img"><img id="gtImg" alt="The Grand Terrace gift box"/></div>
+        <div class="fl-body">
+          <h3 class="fl-name">The Grand <em>Terrace</em></h3>
           <p class="gt-sub">Gift Set &middot; 1&frac12; lbs &middot; All four flavors</p>
-          <p class="fl-desc">All four flavors. One beautiful box. Hand-sliced pieces in a white gift box with a clear lid and gold ribbon, gift-ready from the moment it arrives. Perfect for employee appreciation, holiday gifting, and client thank yous.</p>
+          <p class="fl-desc">All four flavors in one beautiful box. Hand-sliced pieces in a white gift box with a clear lid and gold ribbon, gift-ready from the moment it arrives.</p>
           <div class="pk-row">
             <div class="pk-info"><div class="pk-name">The Grand Terrace <span class="pk-price">$55</span></div><div class="pk-sub">White gift box &middot; gold ribbon</div></div>
             <div class="stepper" data-id="terrace"><button type="button" onclick="step('terrace',-1)" aria-label="Remove one">&minus;</button><span id="q-terrace">0</span><button type="button" onclick="step('terrace',1)" aria-label="Add one">+</button></div>
           </div>
         </div>
+      </div>
       </div>
     </div>
 
@@ -1068,7 +1065,7 @@ function goShop(flavor) {
 // ── Order inquiry form ──
 // ── Order builder ──
 // Paste the Google Apps Script web app URL here to receive orders by email + Google Sheet
-var ORDER_ENDPOINT = '';
+var ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxcxd_hya5GH3YF3ONrTksim7xG9wOobZBRqQH0pJjsQENkQw8YqqbtNk6vuw2Ci4DrNw/exec';
 var ORDER_MIN = 100;
 var PRODUCTS = {
   'classic-solo':{n:'Heritage Classic · The Soloist',p:18}, 'classic-duo':{n:'Heritage Classic · The Rigby Duo',p:28},
